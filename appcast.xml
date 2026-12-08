@@ -3,16 +3,20 @@
     <channel>
         <title>Fleva</title>
         <item>
-            <title>1.0.4</title>
-            <pubDate>Thu, 19 Nov 2026 12:53:55 +0800</pubDate>
-            <sparkle:version>5</sparkle:version>
-            <sparkle:shortVersionString>1.0.4</sparkle:shortVersionString>
+            <title>1.0.5</title>
+            <pubDate>Sat, 05 Dec 2026 13:26:04 +0800</pubDate>
+            <sparkle:version>6</sparkle:version>
+            <sparkle:shortVersionString>1.0.5</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <description><![CDATA[<ul>
-  <li>右鍵選單加上圖示：重新命名、拷貝路徑、丟到垃圾桶，一眼就認得。</li>
+  <li>縮圖牆可以換排序：照名稱、大小、類別，再按一次倒過來排。</li>
+  <li>看大圖可以放大到 8 倍，小圖放大也是清楚的像素格，不會糊。</li>
+  <li>右鍵選單多了「打開方式」「在 Finder 中顯示」「拷貝」。</li>
+  <li>縮圖拖到左邊的資料夾或捷徑就搬進去，按住 Option 是複製。</li>
+  <li>列印時自動裁掉四周的黑邊、白邊；小圖不再硬撐滿整張紙。</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.4/Fleva-1.0.4.dmg" length="3326084" type="application/octet-stream" sparkle:edSignature="9HuBjr+l/g9DYxRX5YDjUeRh4sQKnqAjc67IrWRoGVB1LvWyDmJYlKAbQSasPh2NaONBAAZZIJ6+1bar6+V4DQ=="/>
+            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.5/Fleva-1.0.5.dmg" length="3394937" type="application/octet-stream" sparkle:edSignature="imGD4LzGsMNIXqoqiuzG/JNtYw6VawspDpzQIjmeEB2gdr0lPzOz143zL6dfBP5A9ayTRpbhGr1n/BzuLthMCQ=="/>
         </item>
     </channel>
 </rss>
