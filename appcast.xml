@@ -3,20 +3,20 @@
     <channel>
         <title>Fleva</title>
         <item>
-            <title>1.0.6</title>
-            <pubDate>Mon, 21 Dec 2026 16:00:22 +0800</pubDate>
-            <sparkle:version>7</sparkle:version>
-            <sparkle:shortVersionString>1.0.6</sparkle:shortVersionString>
+            <title>1.0.7</title>
+            <pubDate>Tue, 22 Dec 2026 16:53:57 +0800</pubDate>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>1.0.7</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <description><![CDATA[<ul>
-  <li>縮圖牆上面多了路徑列：每一層都能點，點 › 列出底下的資料夾；點空白處可以貼上路徑直接前往。</li>
-  <li>左上角有「上一頁」「下一頁」「上一層」，回來時剛剛選的還是選著。</li>
-  <li>可以換看法：大圖示、詳細資料（名稱、修改日期、類型、大小、像素尺寸）、清單；每個資料夾各自記住。</li>
-  <li>詳細資料的欄位可以拉寬，在標題按右鍵可以選要顯示哪幾欄。</li>
-  <li>排序多了「修改日期」。</li>
+  <li>路徑列右邊多了搜尋框：邊打邊出結果，連底下所有子資料夾一起找，英文大小寫不分。</li>
+  <li>搜尋結果會寫出每個檔在哪個資料夾；詳細資料多一欄「位置」。</li>
+  <li>資料夾很大時，找到的先出來，可以按「停止」。</li>
+  <li>在搜尋結果按右鍵「打開檔案位置」，會跳到那個資料夾並選著它。</li>
+  <li>按 ⌘F 跳到搜尋框；按 ✕、Esc 或「上一頁」回到原本的資料夾。</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.6/Fleva-1.0.6.dmg" length="3652316" type="application/octet-stream" sparkle:edSignature="X8+U2jZR28jCuLK2Q9cTr04vb6aPM8nUKhmFnVtZAVbTUwkiFIRnZz99elhUMlU/gfq0RinDBFad+7hAEiSICw=="/>
+            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.7/Fleva-1.0.7.dmg" length="3752773" type="application/octet-stream" sparkle:edSignature="K8oICipYdaZnxn0Rb9k2vqpWgiG3CEAjvKDpt0uwNpAjFOOBQJa6HINiIIQJYf9boaycrlOi8dk7STXnpDg4AQ=="/>
         </item>
     </channel>
 </rss>
