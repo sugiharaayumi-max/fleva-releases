@@ -3,20 +3,20 @@
     <channel>
         <title>Fleva</title>
         <item>
-            <title>1.0.9</title>
-            <pubDate>Wed, 23 Dec 2026 10:47:20 +0800</pubDate>
-            <sparkle:version>10</sparkle:version>
-            <sparkle:shortVersionString>1.0.9</sparkle:shortVersionString>
+            <title>1.0.10</title>
+            <pubDate>Wed, 23 Dec 2026 11:31:50 +0800</pubDate>
+            <sparkle:version>11</sparkle:version>
+            <sparkle:shortVersionString>1.0.10</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <description><![CDATA[<ul>
-  <li>分頁：按 ⌘T 開新分頁，打開的是現在看的資料夾。</li>
-  <li>資料夾按右鍵「在新分頁打開」，或按住 ⌘ 雙擊，就在旁邊多開一頁，現在這頁不動。</li>
-  <li>每一頁各自記得上一頁、選了哪幾張、用哪種看法；⌘W 關掉目前這一頁。</li>
-  <li>把圖拖到分頁上停一下就會切過去，再放到縮圖牆就搬進那個資料夾。</li>
-  <li>關掉 Fleva 再打開，上次開著的分頁都還在。</li>
+  <li>分組：工具列多一顆「分組」，可以選依修改日期或依大小。</li>
+  <li>依修改日期：分成今天、昨天、這星期稍早、上星期、這個月稍早、上個月、更早，標題旁寫有幾個。</li>
+  <li>依大小：分成 50 KB 以內、50 KB～1 MB、1～10 MB、超過 10 MB，縮好的遊戲圖有沒有超過 50 KB 一眼看得出來。</li>
+  <li>點一段的標題就能收起來，再點一下打開；收起來的檔不會被全選、刪除或剪下動到。</li>
+  <li>大圖示、詳細資料、清單都能分組，每個資料夾各自記得要不要分組。</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.9/Fleva-1.0.9.dmg" length="3977385" type="application/octet-stream" sparkle:edSignature="t0u8dqHHfZAqZhJbviTU20TaKTROPmBaqapvliZmxBiw46+my2MlHnuKHRea6l6iBpHg3UbCTtm/DXCHzjy8Dg=="/>
+            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.10/Fleva-1.0.10.dmg" length="4045143" type="application/octet-stream" sparkle:edSignature="rzSFn4zn6zGVfLf0wbFb7nicVEhRGR7oLajRvebpJoq08a7tv+c1ki//aeq+ajo1hHcnQOOYNX7zanKoS1uqDg=="/>
         </item>
     </channel>
 </rss>
