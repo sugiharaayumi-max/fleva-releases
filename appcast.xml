@@ -3,20 +3,20 @@
     <channel>
         <title>Fleva</title>
         <item>
-            <title>1.0.8</title>
-            <pubDate>Tue, 22 Dec 2026 22:36:04 +0800</pubDate>
-            <sparkle:version>9</sparkle:version>
-            <sparkle:shortVersionString>1.0.8</sparkle:shortVersionString>
+            <title>1.0.9</title>
+            <pubDate>Wed, 23 Dec 2026 10:47:20 +0800</pubDate>
+            <sparkle:version>10</sparkle:version>
+            <sparkle:shortVersionString>1.0.9</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <description><![CDATA[<ul>
-  <li>⌘X 剪下、⌘V 貼上：剪下的先變淡，貼上後才搬過去；⌘C 再 ⌘V 是複製一份。</li>
-  <li>跟 Finder 互通：Finder 拷貝的檔案可以在 Fleva 貼上，反過來也可以。</li>
-  <li>貼進來遇到同名的，不跳視窗，自動改成「小狐狸 2.png」。</li>
-  <li>⇧⌘N 或空白處按右鍵「新增資料夾」，名字可以直接打字改。</li>
-  <li>⌘Z 一步一步復原搬移、拷貝、改名、丟垃圾桶、新增資料夾；⇧⌘Z 重做。丟到垃圾桶的會從垃圾桶放回原處。</li>
+  <li>分頁：按 ⌘T 開新分頁，打開的是現在看的資料夾。</li>
+  <li>資料夾按右鍵「在新分頁打開」，或按住 ⌘ 雙擊，就在旁邊多開一頁，現在這頁不動。</li>
+  <li>每一頁各自記得上一頁、選了哪幾張、用哪種看法；⌘W 關掉目前這一頁。</li>
+  <li>把圖拖到分頁上停一下就會切過去，再放到縮圖牆就搬進那個資料夾。</li>
+  <li>關掉 Fleva 再打開，上次開著的分頁都還在。</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.8/Fleva-1.0.8.dmg" length="3859484" type="application/octet-stream" sparkle:edSignature="ctHsAF+tuyta8QiKheueTWtMhQCWhY4efnzUo592nsW5LCDNjqpISJ0nxgGRPGJ/mwDftSrZOhKFUhqqUEkvBA=="/>
+            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.9/Fleva-1.0.9.dmg" length="3977385" type="application/octet-stream" sparkle:edSignature="t0u8dqHHfZAqZhJbviTU20TaKTROPmBaqapvliZmxBiw46+my2MlHnuKHRea6l6iBpHg3UbCTtm/DXCHzjy8Dg=="/>
         </item>
     </channel>
 </rss>
