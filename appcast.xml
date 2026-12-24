@@ -3,21 +3,19 @@
     <channel>
         <title>Fleva</title>
         <item>
-            <title>1.0.11</title>
-            <pubDate>Wed, 23 Dec 2026 15:27:13 +0800</pubDate>
-            <sparkle:version>12</sparkle:version>
-            <sparkle:shortVersionString>1.0.11</sparkle:shortVersionString>
+            <title>1.0.12</title>
+            <pubDate>Thu, 24 Dec 2026 08:25:42 +0800</pubDate>
+            <sparkle:version>13</sparkle:version>
+            <sparkle:shortVersionString>1.0.12</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <description><![CDATA[<ul>
-  <li>常用：左邊「常用」可以自己加資料夾：拖進來、按右鍵「加到常用」或按 ⌃⌘T；可以上下拖調順序，不要了按右鍵移除。</li>
-  <li>常用裡的資料夾改名或搬走會跟著改，丟進垃圾桶就變灰。</li>
-  <li>複製一份：按 ⌘D 或右鍵「複製一份」，旁邊多一個「… 拷貝」；隨身碟、SD 卡上也可以。</li>
-  <li>壓縮：選幾張按右鍵「壓縮」，同一個資料夾多一個 zip。複製一份和壓縮都能按 ⌘Z 收回。</li>
-  <li>分享：右鍵「分享」跳出 Mac 內建的分享選單，可以 AirDrop、訊息、郵件。</li>
-  <li>照片拖到中間的資料夾上就搬進去，按著 Option 是複製一份；清單、詳細資料看法也可以。</li>
+  <li>同時按 Control、Option、F 就能叫出 Fleva，正在打中文時也可以；開著上次看的資料夾和分頁。</li>
+  <li>按紅點關掉視窗，Fleva 不會整個結束，留在背景；再按快速鍵或點 Dock 圖示，開回關掉前的分頁。</li>
+  <li>開機時 Fleva 會自己在背景打開、不跳視窗，按快速鍵才出現。第一次打開會跳「已加入登入項目」，不想要可以到「系統設定 › 一般 › 登入項目」拿掉。</li>
+  <li>要完全結束 Fleva，按 ⌘Q。</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.11/Fleva-1.0.11.dmg" length="4194612" type="application/octet-stream" sparkle:edSignature="pq28lEXgtzWK9bchG8whupGiUXL2OzBYxfm82LcpKtazjm2enypRsAUtT2i/+uZnv3M/lI/NY3IoD9/B4FY0AA=="/>
+            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.12/Fleva-1.0.12.dmg" length="4233761" type="application/octet-stream" sparkle:edSignature="VxYIz6ddlAX6d6+uMnXU1iMSzg6XzPwQQQAHEBgM9O943eZ+Oc2k4dN0Djdm3YQH13oryKKIO+A2GDtt3GALDg=="/>
         </item>
     </channel>
 </rss>
