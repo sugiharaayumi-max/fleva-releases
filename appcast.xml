@@ -3,16 +3,18 @@
     <channel>
         <title>Fleva</title>
         <item>
-            <title>1.0.14</title>
-            <pubDate>Mon, 28 Dec 2026 14:17:50 +0800</pubDate>
-            <sparkle:version>15</sparkle:version>
-            <sparkle:shortVersionString>1.0.14</sparkle:shortVersionString>
+            <title>1.0.15</title>
+            <pubDate>Mon, 28 Dec 2026 16:29:43 +0800</pubDate>
+            <sparkle:version>16</sparkle:version>
+            <sparkle:shortVersionString>1.0.15</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <description><![CDATA[<ul>
-  <li>看大圖時，左上角多了「‹ 回到列表」按鈕，旁邊寫著資料夾名字；按一下回到縮圖列表，剛看的那張會被選著。跟按 Esc 一樣。</li>
+  <li>右鍵「轉檔、縮小檔案…」：把圖另存成 JPG 或 PNG，原檔不動。可以填「檔案大小不超過幾 KB」，壓不下去時會自動縮小尺寸，底部會說縮成多大。iPhone 拍的 HEIC 照片也能轉，照片會轉正、拍攝時間和地點都留著。選好幾張可以一起轉，⌘Z 可以收回。</li>
+  <li>轉成 PNG 時，透明背景會保留；轉成 JPG 時透明的地方填白。小視窗會記得上次選的格式。</li>
+  <li>資料夾自己沒直接放圖、圖都在裡面的子資料夾時，資料夾圖示也會露出裡面的圖。</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.14/Fleva-1.0.14.dmg" length="4696322" type="application/octet-stream" sparkle:edSignature="N/bj15w2vmW4qUdmH8gdlGk0geUTy4BkLizKFHxrqpLx2zBkjypLqfGo2kczCTPXISNf4oY+rbV2vgLALhlKAg=="/>
+            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.15/Fleva-1.0.15.dmg" length="4775940" type="application/octet-stream" sparkle:edSignature="bgXNFHqJ2XQRtZx0UGEzo7lArCxrdPJde9gqfPbiiyBjzecvWLGpzHiQb2nksmBiS7L2GYc6HJkHDpIUg887DQ=="/>
         </item>
     </channel>
 </rss>
