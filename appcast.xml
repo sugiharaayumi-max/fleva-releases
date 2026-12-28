@@ -3,19 +3,19 @@
     <channel>
         <title>Fleva</title>
         <item>
-            <title>1.0.12</title>
-            <pubDate>Thu, 24 Dec 2026 08:25:42 +0800</pubDate>
-            <sparkle:version>13</sparkle:version>
-            <sparkle:shortVersionString>1.0.12</sparkle:shortVersionString>
+            <title>1.0.13</title>
+            <pubDate>Mon, 28 Dec 2026 11:17:35 +0800</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>1.0.13</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <description><![CDATA[<ul>
-  <li>同時按 Control、Option、F 就能叫出 Fleva，正在打中文時也可以；開著上次看的資料夾和分頁。</li>
-  <li>按紅點關掉視窗，Fleva 不會整個結束，留在背景；再按快速鍵或點 Dock 圖示，開回關掉前的分頁。</li>
-  <li>開機時 Fleva 會自己在背景打開、不跳視窗，按快速鍵才出現。第一次打開會跳「已加入登入項目」，不想要可以到「系統設定 › 一般 › 登入項目」拿掉。</li>
-  <li>要完全結束 Fleva，按 ⌘Q。</li>
+  <li>篩選：搜尋框旁的「篩選」可以只看符合條件的圖，例如大於 50 KB、只看 PNG、不是 200×200、今天改過的；底部會寫「篩選中：7 / 300 張」。條件可以取名存起來，下次點一下就套用。</li>
+  <li>右鍵「向左旋轉」「向右旋轉」：檔案本身跟著轉，傳出去也是正的；選好幾張可以一起轉，⌘Z 轉得回來。iPhone 拍的 HEIC 照片也能轉。</li>
+  <li>左邊最下面多了「網路」：點了會列出辦公室裡的 NAS，雙擊就能連上，不用先開 Finder。第一次會問帳號密碼，可以勾「記住」。</li>
+  <li>NAS、隨身碟接上或退出時，左邊會自己更新；放進「常用」的 NAS 資料夾，NAS 沒連時點它會自動連上。</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.12/Fleva-1.0.12.dmg" length="4233761" type="application/octet-stream" sparkle:edSignature="VxYIz6ddlAX6d6+uMnXU1iMSzg6XzPwQQQAHEBgM9O943eZ+Oc2k4dN0Djdm3YQH13oryKKIO+A2GDtt3GALDg=="/>
+            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.13/Fleva-1.0.13.dmg" length="4667219" type="application/octet-stream" sparkle:edSignature="c9fDdYoxTKxuyiIqda7EJKHaLvo2Guxz/A70LlPT6AuIL+xrt0dAZIf9FOrATdJfr7ZsJ7KGgI7tJkJ5rSy9DA=="/>
         </item>
     </channel>
 </rss>
