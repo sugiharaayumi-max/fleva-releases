@@ -3,18 +3,17 @@
     <channel>
         <title>Fleva</title>
         <item>
-            <title>1.0.15</title>
-            <pubDate>Mon, 28 Dec 2026 16:29:43 +0800</pubDate>
-            <sparkle:version>16</sparkle:version>
-            <sparkle:shortVersionString>1.0.15</sparkle:shortVersionString>
+            <title>1.0.16</title>
+            <pubDate>Tue, 29 Dec 2026 16:34:33 +0800</pubDate>
+            <sparkle:version>17</sparkle:version>
+            <sparkle:shortVersionString>1.0.16</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
             <description><![CDATA[<ul>
-  <li>右鍵「轉檔、縮小檔案…」：把圖另存成 JPG 或 PNG，原檔不動。可以填「檔案大小不超過幾 KB」，壓不下去時會自動縮小尺寸，底部會說縮成多大。iPhone 拍的 HEIC 照片也能轉，照片會轉正、拍攝時間和地點都留著。選好幾張可以一起轉，⌘Z 可以收回。</li>
-  <li>轉成 PNG 時，透明背景會保留；轉成 JPG 時透明的地方填白。小視窗會記得上次選的格式。</li>
-  <li>資料夾自己沒直接放圖、圖都在裡面的子資料夾時，資料夾圖示也會露出裡面的圖。</li>
+  <li>兩張圖並排比較：選兩張圖按右鍵「並排比較」（或 ⌃⌘C），左右各一張。放大、縮小、移動時兩邊一起動，方便看細節差在哪；⌘＋、⌘－、⌘0 調整大小，雙擊回到整張。</li>
+  <li>找出重複的圖：在資料夾上按右鍵「找出重複的圖」，連子資料夾一起找，內容一模一樣的排成一組一組。每組留下檔名最短的那張，其他先勾好；可以自己改勾，按「丟到垃圾桶」丟掉，⌘Z 救得回來。找的時候底下有進度，隨時可以按「停止」。</li>
 </ul>
 ]]></description>
-            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.15/Fleva-1.0.15.dmg" length="4775940" type="application/octet-stream" sparkle:edSignature="bgXNFHqJ2XQRtZx0UGEzo7lArCxrdPJde9gqfPbiiyBjzecvWLGpzHiQb2nksmBiS7L2GYc6HJkHDpIUg887DQ=="/>
+            <enclosure url="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.16/Fleva-1.0.16.dmg" length="5033334" type="application/octet-stream" sparkle:edSignature="YZ6lHnXoj0st2lprVgW6KYFWsPQNZ9IZIPpY4Sh3d9KNmjP0hS8FE8si8KXa1NteiW0PKpWxHTTcTG/rb1JTAQ=="/>
         </item>
     </channel>
 </rss>
