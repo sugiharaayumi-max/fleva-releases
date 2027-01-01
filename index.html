@@ -454,6 +454,44 @@ h2.ht .hic { flex: none; width: 1.12em; height: 1.12em; fill: none; stroke: curr
   .stage .btn.glow::before { opacity: .28; transform: scale(1.03); }
   .stage .btn.glow, .stage .btn.glow:hover { top: 0; transition: none; }
 }
+/* ================= 常見問題（faq-48 對照稿）三版共用：48 的題號列表 =================
+   題號「01 /」：數字次要灰、斜線強調藍；題目 500 字重；右邊 +／− 改成 20pt 長、1.5pt 細線。
+   答案的左緣對齊題目的左緣（讓過題號那一欄）。 */
+#faq.fq48 .faq summary { display: grid; grid-template-columns: 56px minmax(0, 1fr) 20px; column-gap: 20px; align-items: baseline; justify-content: stretch; padding: 26px 0; font-size: 21px; font-weight: 500; }
+#faq.fq48 .faq summary i { align-self: center; width: 20px; height: 20px; }
+#faq.fq48 .faq summary i::before, #faq.fq48 .faq summary i::after { top: 9.25px; width: 20px; height: 1.5px; border-radius: 1px; }
+#faq.fq48 .fq-n { font-size: 15px; font-weight: 400; line-height: 1; color: var(--mute); font-variant-numeric: tabular-nums; letter-spacing: .04em; white-space: nowrap; position: relative; top: -2px; transition: color .25s ease-out; }
+#faq.fq48 .fq-n .sl { color: var(--link); }
+#faq.fq48 .fq-n .sl-a { margin-right: .4em; }
+#faq.fq48 .fq-n .sl-b { margin-left: .4em; }
+#faq.fq48 details[open] .fq-n { color: var(--ink); }
+#faq.fq48 .faq .a { padding: 0 64px 30px 76px; }
+@media (prefers-reduced-motion: reduce) { #faq.fq48 .fq-n { transition: none; } }
+@media (max-width: 860px) {
+  #faq.fq48 .faq summary { grid-template-columns: 40px minmax(0, 1fr) 18px; column-gap: 10px; padding: 20px 0; font-size: 19px; }
+  #faq.fq48 .faq summary i { width: 18px; height: 18px; }
+  #faq.fq48 .faq summary i::before, #faq.fq48 .faq summary i::after { top: 8.25px; width: 18px; }
+  #faq.fq48 .fq-n { font-size: 13px; }
+  #faq.fq48 .fq-n .sl-a { margin-right: .3em; }
+  #faq.fq48 .fq-n .sl-b { margin-left: .3em; }
+  #faq.fq48 .faq .a { padding: 0 0 24px 50px; }
+}
+/* ---------- B 版：描邊大字當紋理 ----------
+   英文「FAQ」只畫 1pt 的淡灰外框、不填色，寬度等於整個內容區（F 貼左緣、Q 貼右緣），只露出上面大半截，
+   下半截被列表最上面那條線切掉，像沉在線下。中文「常見問題」700 字重、實心，壓在左下角站在線上；字後面墊一塊跟底色一樣的底，把外框線擋掉，像字從大字裡挖出一格。
+   數字：思源黑體 400、字距 −0.04em 時，FAQ 墨水寬 1.62em，F 左邊留白 0.101em；行高 1 時大寫字頭距行框頂 0.19em、字身高 0.746em。 */
+#faq.fq-b > .wrap { display: block; container-type: inline-size; }   /* 只有這一區不用左 4 右 8 的格子；大字寬度跟著內容區算 */
+#faq.fq-b .fq-hd { --S: calc(100cqi / 1.62); position: relative; height: calc(var(--S) * .746 * .56); overflow: hidden; }   /* 只露出字身上面 56% */
+#faq.fq-b .fq-bg {
+  position: absolute; left: 0; top: 0; white-space: nowrap;
+  font-size: var(--S); font-weight: 400; line-height: 1; letter-spacing: -.04em;
+  margin: -.19em 0 0 -.101em;
+  color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.2);
+  user-select: none;
+}
+#faq.fq-b .fq-zh { position: absolute; left: 0; bottom: 0; padding: .16em .32em .16em 0; background: var(--bg); font-size: clamp(44px, 6.4vw, 92px); font-weight: 700; line-height: 1; letter-spacing: -.01em; color: var(--ink); }
+#faq.fq-b .faq { border-top-color: var(--line-2); }
+#faq.fq-b .faq .a { max-width: 860px; }
 </style>
 </head>
 <body>
@@ -673,36 +711,36 @@ h2.ht .hic { flex: none; width: 1.12em; height: 1.12em; fill: none; stroke: curr
     </div>
   </div>
 
-  <section class="block" id="faq">
+  <section class="block fq48 fq-b" id="faq">
     <div class="wrap">
-      <div>
-        <h2 class="sec rv">常見問題</h2>
-      </div>
+      <h2 class="fq-hd rv"><span class="fq-bg" aria-hidden="true">FAQ</span><span class="fq-zh">常見問題</span></h2>
       <div class="faq rv d1">
         <details>
-          <summary>為什麼要從 GitHub 下載？<i aria-hidden="true"></i></summary>
+          <summary><span class="fq-n" aria-hidden="true"><span class="nn">01</span><span class="sl sl-b">/</span></span><span class="fq-t">為什麼要從 GitHub 下載？</span><i aria-hidden="true"></i></summary>
           <div class="a">
             <p>Fleva 沒有上架 App Store，安裝檔放在 GitHub。GitHub 是放程式的網站，按下載就好，不用註冊、不用登入。</p>
             <p>檔案用 Apple 開發者憑證簽過名，也送 Apple 檢查過（公證），跟 App Store 以外下載的一般 Mac 軟體一樣。</p>
           </div>
         </details>
         <details>
-          <summary>打開時跳出警告怎麼辦？<i aria-hidden="true"></i></summary>
+          <summary><span class="fq-n" aria-hidden="true"><span class="nn">02</span><span class="sl sl-b">/</span></span><span class="fq-t">打開時跳出警告怎麼辦？</span><i aria-hidden="true"></i></summary>
           <div class="a">
             <p>第一次打開從網路下載的 App，Mac 都會問一次「確定要打開嗎」。Fleva 已通過 Apple 公證，按「打開」就好，之後不會再問。</p>
             <p>Fleva 需要 macOS 26 以上。打開「蘋果選單 › 關於這台 Mac」可以看到你的版本。</p>
           </div>
         </details>
         <details>
-          <summary>會自動更新嗎？<i aria-hidden="true"></i></summary>
+          <summary><span class="fq-n" aria-hidden="true"><span class="nn">03</span><span class="sl sl-b">/</span></span><span class="fq-t">會自動更新嗎？</span><i aria-hidden="true"></i></summary>
           <div class="a">
             <p>會。Fleva 一天檢查一次有沒有新版，有的話會問你要不要更新，不用再回來這裡下載。</p>
             <p>想馬上查，按選單「Fleva › 檢查更新…」。</p>
           </div>
         </details>
         <details>
-          <summary>要錢嗎？<i aria-hidden="true"></i></summary>
-          <div class="a"><p>不用，Fleva 免費。</p></div>
+          <summary><span class="fq-n" aria-hidden="true"><span class="nn">04</span><span class="sl sl-b">/</span></span><span class="fq-t">要錢嗎？</span><i aria-hidden="true"></i></summary>
+          <div class="a">
+            <p>不用，Fleva 免費。</p>
+          </div>
         </details>
       </div>
     </div>
