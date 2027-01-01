@@ -97,6 +97,9 @@ kbd {
 .feature.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .feature.flip .copy { order: 2; }
 .feature h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.22; font-weight: 700; letter-spacing: -.01em; }
+/* 功能區標題左邊的圖示（GPT 畫的那套，24 格、線寬 1.6；Ivy 2026-12-31 挑） */
+h2.ht { display: flex; align-items: center; gap: .34em; }
+h2.ht .hic { flex: none; width: 1.12em; height: 1.12em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 .feature .lead { margin-top: 20px; font-size: 20px; line-height: 1.7; color: var(--text); }
 .feature ul { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .feature li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.7; color: var(--text); }
@@ -338,6 +341,7 @@ kbd {
 .chip svg { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .chip span { flex: 1; overflow: hidden; text-overflow: ellipsis; }
 .chip .go { width: 16px; height: 16px; opacity: .7; }
+.chip svg.g24 { stroke-width: 1.9; } /* 24 格圖示縮到 20px，線寬補回約 1.6px */
 .chip:hover { background: rgba(40,43,50,.85); color: #fff; }
 .chip.on { background: #F2F3F5; color: #0B0C0E; box-shadow: none; }
 .chip.on:hover { background: #fff; color: #0B0C0E; }
@@ -379,6 +383,62 @@ kbd {
 .va3 .fi-plate { animation: fi-fade .5s ease-out both; }
 @keyframes fi-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .va3 .fi-plate { animation: none; } }
+
+/* ================= 主視覺版面與下載鈕（2027-01-01 從對照稿 hero-b 換進來） =================
+   版面：圖示放大放在兩行標題左邊，圖示底板的高度約等於兩行標題；說明文字、下載鈕跟圖示左緣對齊（Ivy 2027-01-01 定）。
+   尺寸都跟著標題字級（--h1）走，視窗變窄時一起縮。圖示 SVG 四周有 10% 透明邊，用負邊距抵掉，讓底板的邊緣對齊版面。 */
+.stage .copy { --h1: clamp(44px, 4.6vw, 68px); --plate: calc(var(--h1) * 2.2); --gap: calc(var(--h1) * .5); width: min(820px, 60%); }
+.stage .head { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--gap); }
+.stage .head .app-icon { width: calc(var(--plate) / .805); height: calc(var(--plate) / .805); margin: calc(var(--plate) * -.121); }
+.stage .head h1 { font-size: var(--h1); }
+/* 字往右移了，左邊壓暗的範圍跟著往右放一點，照片牆才不會壓到字 */
+@media (min-width: 861px) {   /* 只管電腦版；手機版的遮罩照原本那條 */
+  .stage .shade { background:
+    linear-gradient(90deg, #0C0D10 0%, #0C0D10 42%, rgba(12,13,16,.82) 54%, rgba(12,13,16,.25) 68%, rgba(12,13,16,0) 80%),
+    linear-gradient(0deg, rgba(12,13,16,.7) 0%, rgba(12,13,16,0) 20%); }
+}
+@media (max-width: 860px) {
+  /* 手機：圖示照樣在標題左邊，標題縮到兩行排得下 */
+  .stage .copy { --h1: min(32px, 7.8vw);   /* 7.8vw：視窗有捲軸佔寬時，第二行八個字也排得下 */ width: auto; }
+}
+
+/* 主視覺的下載鈕：底色淺淺的漸層（上白下淺灰），外面一圈光。導覽列的小下載鈕、頁尾的下載鈕不動。
+   用的是對照稿的 C 版（Ivy 2027-01-01 挑）：外框一段彩虹光繞圈（3.6 秒一圈），外光暈同時一亮一暗（3.2 秒一輪）。
+     繞圈的光是頁尾那段 JS 畫的一圈 SVG 外框（照按鈕量出來的膠囊形），用虛線位移讓它沿著邊走：沿邊等速，不會在兩頭圓角那裡忽快忽慢。
+   光的顏色取圖示彩虹線那五色；滑過時底色變純白、光變亮一點、按鈕浮起 1px。開「減少動態」不動，停在好看的那一刻。 */
+@property --t { syntax: '<number>'; inherits: true; initial-value: 0; }
+.stage .btn.glow {
+  position: relative; border: 1.5px solid transparent;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F3F4F7 55%, #E4E7EC 100%) padding-box, rgba(255,255,255,.5) border-box;
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.35);
+  top: 0; transition: top .25s var(--ease);
+}
+.stage .btn.glow:hover { background: linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 55%, #EEF0F3 100%) padding-box, rgba(255,255,255,.7) border-box; top: -1px; }
+.stage .btn.glow:active { top: 0; transform: none; background: linear-gradient(180deg, #F1F2F5, #E2E4E8) padding-box, rgba(255,255,255,.5) border-box; }
+/* 浮起用 top 不用 transform：transform 會讓按鈕自成一層，後面的光就跑到按鈕面上了 */
+/* 繞圈的光：.orbit 蓋在外框上，.line 是那段細光，.blur 是同一段光糊開當外光 */
+.stage .btn.glow .orbit { position: absolute; left: -1.5px; top: -1.5px; overflow: visible; pointer-events: none; animation: orbit 3.6s linear infinite; }
+.stage .btn.glow .orbit rect { fill: none; stroke-dashoffset: calc(var(--o) - var(--t)); }
+.stage .btn.glow .orbit.line rect { stroke-width: 1.8; }
+.stage .btn.glow .orbit.blur { z-index: -1; filter: blur(7px); }   /* blur 放在 svg 本身：Safari 不吃 svg 裡面元素的 CSS blur */
+.stage .btn.glow .orbit.blur g { opacity: .75; transition: opacity .3s ease-out; }
+.stage .btn.glow .orbit.blur rect { stroke-width: 8; }
+.stage .btn.glow:hover .orbit.blur g { opacity: 1; }
+@keyframes orbit { to { --t: 100; } }
+/* 呼吸的外光暈 */
+/* 外光是好幾層不同顏色的 box-shadow（左藍、上黃綠、右粉紅、下橘），疊起來像一圈彩虹光；只動透明度和大小，不用 filter 模糊 */
+.stage .btn.glow::before { content: ""; position: absolute; inset: 7px;   /* 縮在按鈕底下：box-shadow 不畫在自己身上，放大時才不會在按鈕邊露出一圈暗縫 */ border-radius: inherit; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s ease-out, transform .3s ease-out;
+  box-shadow: -5px 0 18px 9px rgba(47,168,255,.6), -2px -4px 16px 8px rgba(76,217,100,.42), 2px -4px 16px 8px rgba(255,210,26,.4), 5px 0 18px 9px rgba(255,59,127,.6), 0 4px 16px 8px rgba(255,154,26,.45), 0 0 8px 9px rgba(255,255,255,.18); }
+.stage .btn.glow::before { opacity: .12; transform: scale(.98); animation: breathe-c 3.2s ease-in-out infinite; }
+.stage .btn.glow:hover::before { animation-play-state: paused; opacity: .45; transform: scale(1.04); }
+@keyframes breathe-c { 50% { opacity: .38; transform: scale(1.04); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage .btn.glow .orbit, .stage .btn.glow::before { animation: none !important; }
+  .stage .btn.glow .orbit { --t: 8; }                           /* 光停在右上角：光頭在右邊圓角起點，尾巴拖在上緣 */
+  .stage .btn.glow::before { opacity: .28; transform: scale(1.03); }
+  .stage .btn.glow, .stage .btn.glow:hover { top: 0; transition: none; }
+}
 </style>
 </head>
 <body>
@@ -407,6 +467,7 @@ kbd {
     </div></div>
     <div class="shade" aria-hidden="true"></div>
     <div class="copy">
+      <div class="head">
       <div class="app-icon va3"><svg class="fi" viewBox="0 0 1024 1024" role="img" aria-label="Fleva 的圖示"><defs>
 <linearGradient id="fi-rw" gradientUnits="userSpaceOnUse" x1="760" y1="1640" x2="1960" y2="1700"><stop offset="0" stop-color="#FF3B7F"/><stop offset="0.28" stop-color="#FF9A1A"/><stop offset="0.5" stop-color="#FFD21A"/><stop offset="0.7" stop-color="#4CD964"/><stop offset="1" stop-color="#2FA8FF"/></linearGradient>
 <linearGradient id="fi-fade" gradientUnits="userSpaceOnUse" x1="1677.7" y1="1640.5" x2="1421.7" y2="1211.0"><stop offset="0" stop-color="#fff"/><stop offset="0.25" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
@@ -441,9 +502,10 @@ kbd {
   <g class="fi-rain"><g class="fi-rain-in"><g clip-path="url(#fi-uc)"><g mask="url(#fi-cm)"><rect x="0" y="0" width="2400" height="2400" fill="url(#fi-rw)"/></g></g></g></g>
 </g></g></g></svg></div>
       <h1 class="rv d1"><span>打開資料夾，</span><span>每張圖一眼看完。</span></h1>
+      </div>
       <p class="lead rv d2">長什麼樣、叫什麼、幾 KB，全都寫在縮圖底下。Fleva 是 Mac 上的看圖程式，繁體中文、字大，像檔案總管的大圖示一樣看圖、找圖。</p>
       <div class="cta rv d3">
-        <a class="btn btn-lg" href="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.16/Fleva-1.0.16.dmg">
+        <a class="btn btn-lg glow" href="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.16/Fleva-1.0.16.dmg">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           下載 Fleva 1.0.16
         </a>
@@ -453,10 +515,10 @@ kbd {
     <div class="chips">
       <button class="pp" type="button" aria-label="暫停照片牆" data-state="playing"><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/><rect x="9.5" y="2.5" width="3" height="11" rx="1" fill="currentColor"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4c0 .6.7 1 1.2.6l8-5.2c.5-.3.5-1 0-1.3l-8-5.2c-.5-.3-1.2 0-1.2.7Z" fill="currentColor"/></svg></button>
       <nav class="chip-row" aria-label="看功能">
-          <a class="chip on" href="#view" aria-current="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="3.75" width="14.5" height="12.5" rx="2.5"/><path d="M2.75 13.5l4.2-4.1a1.2 1.2 0 0 1 1.7 0l3.1 3.1m-.9-.9 1.5-1.5a1.2 1.2 0 0 1 1.7 0l3.2 3.1"/><circle cx="13" cy="7.4" r="1.3"/></svg><span>看大圖</span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5.5l4.5 4.5L8 14.5"/></svg></a>
-          <a class="chip" href="#filter"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.25 4.5h13.5l-5.25 6.25v4.75l-3 1.5v-6.25z"/></svg><span>篩選</span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5.5l4.5 4.5L8 14.5"/></svg></a>
-          <a class="chip" href="#convert"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.25 2.75h-7.5a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h4"/><path d="M2.75 10.5l3-3a1.1 1.1 0 0 1 1.6 0l2.4 2.4"/><path d="M15 9.25v8m-3-3 3 3 3-3"/></svg><span>轉檔、縮小</span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5.5l4.5 4.5L8 14.5"/></svg></a>
-          <a class="chip" href="#dupes"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="2.75" width="10.5" height="10.5" rx="2"/><path d="M6.75 16.25v.25a.75.75 0 0 0 .75.75h8.5a1.25 1.25 0 0 0 1.25-1.25V7.5a.75.75 0 0 0-.75-.75h-.25"/></svg><span>找重複</span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5.5l4.5 4.5L8 14.5"/></svg></a>
+          <a class="chip on" href="#view" aria-current="true"><svg class="g24" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="6" width="13" height="12" rx="2"/><path d="m6 15 3.5-3.5 2.75 2.75 2-2L18 16"/><path d="M14.8 9.4h.1"/><path d="M17.5 3H21v3.5M6.5 21H3v-3.5"/></svg><span>看大圖</span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5.5l4.5 4.5L8 14.5"/></svg></a>
+          <a class="chip" href="#filter"><svg class="g24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4m4 0h10M3 16h10m4 0h4"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></svg><span>篩選</span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5.5l4.5 4.5L8 14.5"/></svg></a>
+          <a class="chip" href="#convert"><svg class="g24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M9 3v4h4M6 12h4m-4 4h4"/><path d="M18.5 4v5.5m-2.5-2.5 2.5 2.5L21 7m-2.5 13v-5.5M16 17l2.5-2.5L21 17"/></svg><span>轉檔、縮小</span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5.5l4.5 4.5L8 14.5"/></svg></a>
+          <a class="chip" href="#dupes"><svg class="g24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15V6a2 2 0 0 1 2-2h11"/><rect x="6.5" y="7.5" width="14.5" height="12.5" rx="2"/><path d="m7 16 3.5-3.5 2.5 2.5m2 .75h3.5m-3.5 2.5h3.5"/></svg><span>找重複</span><svg class="go" viewBox="0 0 20 20" aria-hidden="true"><path d="M8 5.5l4.5 4.5L8 14.5"/></svg></a>
       </nav>
     </div>
   </section>
@@ -465,7 +527,7 @@ kbd {
 
     <section id="view" class="feature">
       <div class="copy">
-        <h2 class="rv">大縮圖、看大圖</h2>
+        <h2 class="rv ht"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="6" width="13" height="12" rx="2"/><path d="m6 15 3.5-3.5 2.75 2.75 2-2L18 16"/><path d="M14.8 9.4h.1"/><path d="M17.5 3H21v3.5M6.5 21H3v-3.5"/></svg><span>大縮圖、看大圖</span></h2>
         <p class="lead rv d1">打開資料夾，每張圖的長相、檔名、幾 KB 一次看完，不用一張一張點。</p>
         <ul class="rv d2">
           <li>縮圖大小從 80 拉到 400，下次打開還是你上次的大小。</li>
@@ -482,7 +544,7 @@ kbd {
 
     <section id="filter" class="feature flip">
       <div class="copy">
-        <h2 class="rv">分組與篩選</h2>
+        <h2 class="rv ht"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4m4 0h10M3 16h10m4 0h4"/><circle cx="9" cy="8" r="2"/><circle cx="15" cy="16" r="2"/></svg><span>分組與篩選</span></h2>
         <p class="lead rv d1">一個資料夾三百張，要挑出超過 50 KB 的，不用自己一張一張看。</p>
         <ul class="rv d2">
           <li>依修改日期分成「今天」「昨天」「這星期稍早」，每段標題旁寫有幾張，段落可以收起來。</li>
@@ -499,7 +561,7 @@ kbd {
 
     <section id="convert" class="feature">
       <div class="copy">
-        <h2 class="rv">轉檔、縮小檔案</h2>
+        <h2 class="rv ht"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l4 4v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M9 3v4h4M6 12h4m-4 4h4"/><path d="M18.5 4v5.5m-2.5-2.5 2.5 2.5L21 7m-2.5 13v-5.5M16 17l2.5-2.5L21 17"/></svg><span>轉檔、縮小檔案</span></h2>
         <p class="lead rv d1">網站規定每張圖不能超過 500 KB？在 Fleva 裡右鍵就能壓好。</p>
         <ul class="rv d2">
           <li>右鍵「轉檔、縮小檔案…」，另存成 JPG 或 PNG，原檔不動。</li>
@@ -516,7 +578,7 @@ kbd {
 
     <section id="compare" class="feature flip">
       <div class="copy">
-        <h2 class="rv">並排比較</h2>
+        <h2 class="rv ht"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7" height="11" rx="1.5"/><rect x="14" y="5" width="7" height="11" rx="1.5"/><path d="m3.5 13 2.5-2.5L9.5 14m5-1 2.5-2.5 3.5 3.5"/><path d="M6.5 16v3h11v-3"/></svg><span>並排比較</span></h2>
         <p class="lead rv d1">選兩張圖按右鍵「並排比較」（或 <kbd>⌃</kbd> <kbd>⌘</kbd> <kbd>C</kbd>），左右各一張。</p>
         <ul class="rv d2">
           <li>放大、縮小、移動時兩邊一起動，方便看細節差在哪。</li>
@@ -533,7 +595,7 @@ kbd {
 
     <section id="dupes" class="feature">
       <div class="copy">
-        <h2 class="rv">找出重複的圖</h2>
+        <h2 class="rv ht"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15V6a2 2 0 0 1 2-2h11"/><rect x="6.5" y="7.5" width="14.5" height="12.5" rx="2"/><path d="m7 16 3.5-3.5 2.5 2.5m2 .75h3.5m-3.5 2.5h3.5"/></svg><span>找出重複的圖</span></h2>
         <p class="lead rv d1">在資料夾上按右鍵「找出重複的圖」，連子資料夾一起找，內容一模一樣的排成一組一組。</p>
         <ul class="rv d2">
           <li>每組留下檔名最短的那張，其他先勾好；可以自己改勾。</li>
@@ -555,7 +617,7 @@ kbd {
             <div class="k"><kbd>⌘</kbd><kbd>T</kbd>開新分頁</div>
           </div>
         </div>
-        <h2>分頁</h2>
+        <h2 class="ht"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h5A1.5 1.5 0 0 1 11 6.5V9h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M11 7h5.5A1.5 1.5 0 0 1 18 8.5V9M7 13h10m-10 3h6"/></svg><span>分頁</span></h2>
         <p>兩個資料夾來回搬圖，開兩個分頁就好，不用開一堆視窗。</p>
         <ul>
           <li>每個分頁記得自己的資料夾、看法和選了哪幾張。</li>
@@ -573,7 +635,7 @@ kbd {
             <div class="on"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2 9h14M9 2c2.2 2 2.2 12 0 14M9 2c-2.2 2-2.2 12 0 14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>網路</div>
           </div>
         </div>
-        <h2>連 NAS</h2>
+        <h2 class="ht"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="10" rx="2"/><path d="M4.5 8.5h15M8 6h.1M8 11h.1M15.5 6h1m-1 5h1"/><path d="M12 13.5v4M6 20.5v-3h12v3"/></svg><span>連 NAS</span></h2>
         <p>辦公室的圖放在 NAS 上，從 Fleva 直接連，不用先開 Finder。</p>
         <ul>
           <li>左邊最下面的「網路」列出辦公室裡的 NAS，點兩下就連上。</li>
@@ -585,7 +647,7 @@ kbd {
         <div class="art" aria-hidden="true">
           <div class="keys" id="keys"><kbd>⌃<small>control</small></kbd><kbd>⌥<small>option</small></kbd><kbd>F</kbd></div>
         </div>
-        <h2>按 ⌃⌥F 叫出 Fleva</h2>
+        <h2 class="ht"><svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="11.5" height="13" rx="2.5"/><path d="M7.5 16.5v-6h3.75m-3.75 3h3"/><path d="M19 15V4m-3 3 3-3 3 3"/></svg><span>按 ⌃⌥F 叫出 Fleva</span></h2>
         <p>在任何地方同時按 Control、Option、F，Fleva 就跳到最前面，開著你上次看的資料夾。</p>
         <ul>
           <li>正在打中文時按也有效。</li>
@@ -835,6 +897,27 @@ const A3 = (() => {
     }));
     ko.observe(keys[0].parentElement);
   }
+})();
+</script>
+<script>
+// 下載鈕外框那段繞圈的光：照按鈕量出膠囊形外框，畫 14 小段顏色從藍漸到粉紅、越前面越亮的虛線，一起沿著外框位移（每段長 2%）
+(() => {
+  const C = [[47,168,255],[76,217,100],[255,210,26],[255,154,26],[255,59,127]], N = 14, L = 2;
+  const col = f => { const x = f * (C.length - 1), i = Math.min(C.length - 2, Math.floor(x)), t = x - i; return C[i].map((v, k) => Math.round(v + (C[i + 1][k] - v) * t)).join(','); };
+  const NS = 'http://www.w3.org/2000/svg';
+  document.querySelectorAll('.stage .btn.glow').forEach(b => {
+    // 兩張：糊開的外光放在按鈕後面（不會染到按鈕面），細光放在外框上
+    const svgs = ['blur', 'line'].map(c => { const v = document.createElementNS(NS, 'svg'); v.setAttribute('class', 'orbit ' + c); v.setAttribute('aria-hidden', 'true'); return v; });
+    const g = svgs.map(v => { const e = document.createElementNS(NS, 'g'); v.append(e); return e; });
+    const rects = [];
+    g.forEach(e => { for (let i = 0; i < N; i++) { const r = document.createElementNS(NS, 'rect'); const f = i / (N - 1);
+      r.setAttribute('pathLength', '100'); r.setAttribute('stroke', 'rgb(' + col(f) + ')'); r.setAttribute('stroke-opacity', (0.15 + 0.85 * f ** 1.5).toFixed(2));
+      r.setAttribute('stroke-dasharray', (L + 0.15) + ' ' + (100 - L - 0.15)); r.style.setProperty('--o', (100 - i * L).toFixed(2)); e.append(r); rects.push(r); } });
+    b.append(...svgs);
+    const fit = () => { const w = b.offsetWidth, h = b.offsetHeight; svgs.forEach(v => { v.setAttribute('width', w); v.setAttribute('height', h); v.setAttribute('viewBox', '0 0 ' + w + ' ' + h); });
+      rects.forEach(r => { r.setAttribute('x', .75); r.setAttribute('y', .75); r.setAttribute('width', w - 1.5); r.setAttribute('height', h - 1.5); r.setAttribute('rx', (h - 1.5) / 2); }); };
+    fit(); if ('ResizeObserver' in window) new ResizeObserver(fit).observe(b);
+  });
 })();
 </script>
 </body>
