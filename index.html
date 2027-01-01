@@ -84,6 +84,10 @@ kbd {
 /* ---------- 主視覺 ---------- */
 .cta { margin-top: 44px; display: flex; align-items: center; justify-content: center; gap: 22px; }
 .cta-note { font-size: 16px; line-height: 1.5; color: var(--mute); display: grid; text-align: left; }
+/* 下載鈕旁兩行小字前面的圖示（GPT 畫的，Ivy 2027-01-01 選盾牌勾勾；上面那行換成蘋果標誌），跟字同色 */
+.cta-note span { display: flex; align-items: center; gap: 8px; }
+.cta-note svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.cta-note svg.apple { fill: currentColor; stroke: none; transform: scale(.86) translateY(-1px); }   /* 實心的蘋果比線條圖示重，縮一點讓兩個看起來一樣大（Ivy 2027-01-01 要換成蘋果標誌） */
 
 .frame video { pointer-events: none; }
 
@@ -242,6 +246,7 @@ h2.ht .hic { flex: none; width: 1.12em; height: 1.12em; fill: none; stroke: curr
   .cta { margin-top: 32px; }
   .cta { flex-direction: column; gap: 14px; }
   .cta-note { text-align: center; }
+  .cta-note span { justify-content: center; }
   .btn-lg { width: 100%; max-width: 360px; }
   .features { padding-top: 112px; }
   .feature, .feature.flip { grid-template-columns: 1fr; gap: 36px; padding: 40px 0; }
@@ -368,6 +373,7 @@ h2.ht .hic { flex: none; width: 1.12em; height: 1.12em; fill: none; stroke: curr
   .stage .lead { font-size: 17px; margin-top: 18px; }
   .stage .cta { margin-top: 28px; align-items: stretch; }
   .stage .cta-note { text-align: left; }
+  .stage .cta-note span { justify-content: flex-start; }
   .chips { position: static; margin-top: auto; padding: 28px 0 16px 20px; }
   .chip-row { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-right: 20px; }
   .chip-row::-webkit-scrollbar { display: none; }
@@ -391,6 +397,14 @@ h2.ht .hic { flex: none; width: 1.12em; height: 1.12em; fill: none; stroke: curr
 .stage .head { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: var(--gap); }
 .stage .head .app-icon { width: calc(var(--plate) / .805); height: calc(var(--plate) / .805); margin: calc(var(--plate) * -.121); }
 .stage .head h1 { font-size: var(--h1); }
+/* 說明文字往上貼近標題；說明文字的右緣對齊標題右緣（整塊寬度跟著標題走，說明文字不撐寬、兩端對齊）；
+   下載鈕放在「macOS 26 以上」那段字後面（Ivy 2027-01-01 選 B） */
+.stage .lead { margin-top: 10px; }
+.stage .cta { margin-top: 30px; }
+@media (min-width: 861px) {
+  .stage .copy { width: max-content; max-width: 60%; }
+  .stage .lead { width: 0; min-width: 100%; max-width: none; text-align: justify; }
+}
 /* 字往右移了，左邊壓暗的範圍跟著往右放一點，照片牆才不會壓到字 */
 @media (min-width: 861px) {   /* 只管電腦版；手機版的遮罩照原本那條 */
   .stage .shade { background:
@@ -505,11 +519,11 @@ h2.ht .hic { flex: none; width: 1.12em; height: 1.12em; fill: none; stroke: curr
       </div>
       <p class="lead rv d2">長什麼樣、叫什麼、幾 KB，全都寫在縮圖底下。Fleva 是 Mac 上的看圖程式，繁體中文、字大，像檔案總管的大圖示一樣看圖、找圖。</p>
       <div class="cta rv d3">
+        <p class="cta-note"><span><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>macOS 26 以上・免費</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.1 1.5 4.5 2.4 7 2.8v5.2c0 4.1-2.7 7-7 9-4.3-2-7-4.9-7-9V6.3c2.5-.4 4.9-1.3 7-2.8Z"/><path d="m9 12 2 2 4-4"/></svg>已通過 Apple 公證</span></p>
         <a class="btn btn-lg glow" href="https://github.com/sugiharaayumi-max/fleva-releases/releases/download/v1.0.16/Fleva-1.0.16.dmg">
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           下載 Fleva 1.0.16
         </a>
-        <p class="cta-note"><span>macOS 26 以上・免費</span><span>已通過 Apple 公證</span></p>
       </div>
     </div>
     <div class="chips">
@@ -743,7 +757,7 @@ h2.ht .hic { flex: none; width: 1.12em; height: 1.12em; fill: none; stroke: curr
           <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           下載 Fleva 1.0.16
         </a>
-        <p class="cta-note"><span>macOS 26 以上・免費</span><span>已通過 Apple 公證</span></p>
+        <p class="cta-note"><span><svg class="apple" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>macOS 26 以上・免費</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c2.1 1.5 4.5 2.4 7 2.8v5.2c0 4.1-2.7 7-7 9-4.3-2-7-4.9-7-9V6.3c2.5-.4 4.9-1.3 7-2.8Z"/><path d="m9 12 2 2 4-4"/></svg>已通過 Apple 公證</span></p>
       </div>
       <ol class="steps rv d3" aria-label="怎麼裝">
         <li>打開下載好的 Fleva-1.0.16.dmg。</li>
